@@ -70,3 +70,58 @@ print(consultar_imparte("Juan", "Matematicas"))
 
 print("Juan imparte Programacion?")
 print(consultar_imparte("Juan", "Programacion"))
+
+#----REGLAS----
+def alumno_cursa_materia(persona, materia):
+    return (consultar_alumno(persona) and
+            consultar_cursa(persona, materia))
+
+def maestro_imparte_materia(maestro, materia):
+    return (consultar_maestro(maestro) and 
+            consultar_imparte(maestro, materia))
+
+def cursa_materia(persona, materia):
+    return (consultar_alumno(persona) and 
+            consultar_materia(materia) and
+            consultar_cursa(persona, materia))
+
+def imparte_materia(maestro, materia):
+    return (consultar_maestro(maestro) and 
+            consultar_materia(materia) and
+            consultar_imparte(maestro, materia))
+
+def alumno_cursa_materia(persona, materia):
+    return ( consultar_alumno(persona) and
+            consultar_materia(materia) and
+            consultar_cursa(persona, materia))
+
+
+print("\n----CONSULTAS DE LAS REGLAS----\n")
+
+print("Regla 1:")
+print("¿Jose es alumno y cursa Matematicas?")
+print(alumno_cursa_materia("Jose", "Matematicas"))
+
+
+# Regla 2
+print("\nRegla 2:")
+print("¿Juan es maestro e imparte Matematicas?")
+print(maestro_imparte_materia("Juan", "Matematicas"))
+
+
+# Regla 3
+print("\nRegla 3:")
+print("¿Karla es alumna y cursa una materia llamada Programacion?")
+print(cursa_materia("Karla", "Programacion"))
+
+
+# Regla 4
+print("\nRegla 4:")
+print("¿Juan es maestro e imparte una materia llamada Matematicas?")
+print(imparte_materia("Juan", "Matematicas"))
+
+
+# Regla 5
+print("\nRegla 5:")
+print("¿Maria es alumna y cursa la materia Ciencias?")
+print(alumno_cursa_materia("Maria", "Ciencias"))
